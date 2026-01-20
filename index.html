@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English 5 Speaking</title>
+
+<style>
+body{
+  font-family:"Comic Sans MS",Arial,sans-serif;
+  background:linear-gradient(135deg,#e3f2fd,#ffffff);
+  margin:0;padding:14px
+}
+.container{
+  max-width:1100px;margin:auto;
+  background:#fff;padding:22px;
+  border-radius:28px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25)
+}
+h1,h2{text-align:center;color:#0d47a1}
+.card{
+  background:#f5fbff;
+  padding:18px;margin-top:18px;
+  border-radius:22px;
+  border:3px dashed #90caf9
+}
+input,select,textarea{
+  width:100%;padding:12px;
+  border-radius:14px;
+  border:2px solid #bbdefb;
+  margin-top:8px;font-size:16px
+}
+button{
+  width:100%;padding:14px;margin-top:12px;
+  background:#1565c0;color:white;
+  border:none;border-radius:26px;
+  font-size:17px
+}
+button:active{transform:scale(.97)}
+.word{
+  display:inline-block;
+  padding:6px 10px;
+  margin:5px;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:bold
+}
+.correct{background:#c8e6c9;color:#1b5e20}
+.wrong{background:#ffccbc;color:#bf360c}
+.star{text-align:center;font-size:36px;margin-top:14px}
+
+/* ===== CERTIFICATE MOBILE SAFE ===== */
+.certificate{
+  display:none;
+  margin-top:40px;
+  padding:26px;
+  border-radius:26px;
+  background:linear-gradient(135deg,#fffde7,#ffffff);
+  border:8px double #fbc02d;
+  text-align:center;
+  word-wrap:break-word
+}
+.cert-title{
+  font-size:26px;
+  font-weight:bold;
+  color:#0d47a1;
+  margin-bottom:14px
+}
+.cert-name{
+  font-size:24px;
+  font-weight:bold;
+  margin:16px 0
+}
+.cert-text{
+  font-size:16px;
+  line-height:1.5;
+  margin-top:10px
+}
+.sign{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  font-size:16px;
+  font-weight:bold;
+  flex-wrap:wrap
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🎤 English 5 Speaking</h1>
+<h2>Speaking by Unit & Free Speaking</h2>
+
+<div class="card">
+  <input id="studentName" placeholder="Student name">
+  <input id="studentClass" placeholder="Class (5/3)">
+</div>
+
+<div class="card">
+  <select id="mode">
+    <option value="unit">Speaking by Unit</option>
+    <option value="free">Free Speaking</option>
+  </select>
+</div>
+
+<div class="card">
+  <select id="unit"></select>
+  <p id="unitTitle" style="font-weight:bold"></p>
+  <p id="unitText"></p>
+  <button onclick="speak(unitText.innerText)">🔊 Listen model</button>
+</div>
+
+<div class="card">
+  <textarea id="studentText" rows="4"
+  placeholder="Tap the microphone and speak..."></textarea>
+  <button id="recordBtn">🎙 Tap to speak</button>
+</div>
+
+<div class="card">
+  <h3>🤖 AI Feedback (tap words to listen)</h3>
+  <div id="feedback"></div>
+  <div class="star" id="starBox"></div>
+</div>
+
+<div class="certificate" id="certificate">
+  <div class="cert-title">CERTIFICATE OF ENGLISH SPEAKING</div>
+  <p class="cert-text">This certificate is proudly presented to</p>
+  <div class="cert-name" id="cName"></div>
+  <p class="cert-text" id="cClass"></p>
+  <p class="cert-text" id="cAchieve"></p>
+  <div class="star" id="cStar"></div>
+  <p class="cert-text">
+    🌟 Keep practising English every day to speak more confidently and fluently.
+  </p>
+  <div class="sign">
+    <div>Mrs Tran Thi Kim Yen</div>
+    <div>Mrs Pham Thi Ngoc Bich</div>
+  </div>
+</div>
+
+</div>
+
+<audio id="clap" src="https://www.soundjay.com/human/applause-8.mp3"></audio>
+
+<script>
+function speak(text){
+  if(!text) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-GB";
+  u.rate=0.85;
+  speechSynthesis.speak(u);
+}
+
+/* ===== UNIT CONTENT (2 LESSONS EACH) ===== */
+const units={
+1:["Unit 1: All about me",
+"I’m Hoang. I’m in class 5/3. I live in the countryside. My favourite colour is yellow. My favourite animal is a dolphin. My favourite food is a sandwich. My favourite sport is table tennis."],
+2:["Unit 2: Our homes",
+"I live in a house in the countryside. It is small but nice. My address is 65 Le Loi Street. It is near my school."],
+3:["Unit 3: My foreign friends",
+"My friend is from Australia. He is friendly and helpful. We often play football and study together."],
+4:["Unit 4: Our free-time activities",
+"In my free time, I like reading books and riding my bike. At the weekend, I often go to the park."],
+5:["Unit 5: My future job",
+"I would like to be a teacher in the future because I like teaching children and helping them learn."],
+6:["Unit 6: Our school rooms",
+"The computer room is on the second floor. Go upstairs, turn right and it is on your left."],
+7:["Unit 7: Our favourite school activities",
+"I like doing projects because it’s good for groupwork and helps me learn better."],
+8:["Unit 8: In our classroom",
+"The board is in front of the class. The school bags are under the desks. The pens are on the table."],
+9:["Unit 9: Our outdoor activities",
+"Last weekend, we went camping. We danced around the campfire and played many games."],
+10:["Unit 10: Our school trip",
+"On our school trip, we visited Ba Na Hills. We took photos and enjoyed the fresh air."],
+11:["Unit 11: Family time",
+"Last Sunday, my family went to Ha Long Bay. We took a boat trip and ate seafood."],
+12:["Unit 12: Our Tet holiday",
+"At Tet, I help my parents decorate the house. I visit my grandparents and get lucky money."],
+13:["Unit 13: Our special days",
+"On Children’s Day, we have a party. We sing songs, play games and get presents."],
+14:["Unit 14: Staying healthy",
+"I eat healthy food and do exercise every day. I want to stay fit and strong."],
+15:["Unit 15: Our health",
+"I have a sore throat. The doctor says I should drink warm water and have a rest."],
+16:["Unit 16: Seasons and the weather",
+"It is hot in summer and cold in winter. I wear a T-shirt in summer."],
+17:["Unit 17: Stories for children",
+"The story is about a clever fox and a crow. The fox tricks the crow."],
+18:["Unit 18: Means of transport",
+"I go to school by bike. I take a bus when it is far."],
+19:["Unit 19: Places of interest",
+"Hoi An Old Town is beautiful and peaceful. Many tourists visit it every year."],
+20:["Unit 20: Our summer holidays",
+"This summer, I am going to visit Phu Quoc Island. I want to swim and relax."]
+};
+
+const unitSel=document.getElementById("unit");
+for(let i=1;i<=20;i++){
+  unitSel.innerHTML+=`<option value="${i}">${units[i][0]}</option>`;
+}
+unitSel.onchange=updateUnit;
+updateUnit();
+
+function updateUnit(){
+  unitTitle.innerText=units[unitSel.value][0];
+  unitText.innerText=units[unitSel.value][1];
+}
+
+/* ===== RECORD SAFE FOR MOBILE ===== */
+recordBtn.onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert("Speech recognition not supported");return;}
+  const rec=new SR();
+  rec.lang="en-GB";
+  rec.start();
+  rec.onresult=e=>{
+    const said=e.results[0][0].transcript.toLowerCase();
+    studentText.value=said;
+    analyse(said);
+  };
+};
+
+function analyse(text){
+  feedback.innerHTML="";
+  const words=text.replace(/[.,!?]/g,"").split(" ");
+  let wrong=0;
+
+  words.forEach(w=>{
+    const span=document.createElement("span");
+    span.className="word";
+    if(w.length<=2){span.classList.add("correct");}
+    else{span.classList.add("wrong");wrong++;}
+    span.innerText=w;
+    span.onclick=()=>speak(w);
+    feedback.appendChild(span);
+  });
+
+  let stars=wrong===0?5:wrong<=2?4:wrong<=4?3:wrong<=6?2:1;
+  starBox.innerText="⭐".repeat(stars);
+  clap.play();
+  showCert(stars);
+}
+
+function showCert(stars){
+  certificate.style.display="block";
+  cName.innerText=studentName.value;
+  cClass.innerText="Class: "+studentClass.value;
+  cAchieve.innerText=
+    mode.value==="unit"
+    ?`Has successfully achieved speaking practice in ${units[unitSel.value][0]}`
+    :"Has successfully achieved Free Speaking practice";
+  cStar.innerText="⭐".repeat(stars);
+}
+</script>
+</body>
+</html>
